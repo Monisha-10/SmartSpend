@@ -1,0 +1,91 @@
+.insights-card {
+  margin-top: 30px;
+}
+
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.insight-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  background-color: #f0f7ff;
+  border-radius: 4px;
+  border-left: 4px solid #2196F3;
+}
+
+.insight-icon {
+  font-weight: bold;
+  color: #2196F3;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.insight-text {
+  color: #333;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.comparison-card {
+  margin-top: 30px;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.comparison-month {
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.comparison-month h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.comparison-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.comparison-stat .label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.comparison-stat .value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.comparison-stat .value.positive {
+  color: #4CAF50;
+}
+
+.comparison-stat .value.negative {
+  color: #f44336;
+}
+
+@media (max-width: 768px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@import './Dashboard.css';

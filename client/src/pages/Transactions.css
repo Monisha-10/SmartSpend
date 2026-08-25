@@ -1,0 +1,27 @@
+.filters-card {
+  margin-bottom: 30px;
+}
+
+.filters-card h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.filters-grid .form-group {
+  margin-bottom: 0;
+}
+
+.filters-grid .btn {
+  grid-column: 1 / -1;
+  align-self: end;
+  width: auto;
+}
+
+@import './Income.css';
