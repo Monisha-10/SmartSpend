@@ -26,16 +26,18 @@ mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/smartspend'
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
-.then(() => console.log('MongoDB Connected'))
-.catch(err => console.error('MongoDB Connection Error:', err));
+.then(() => {
+  console.log('MongoDB Connected');
 
-// After DB connection, process any due recurring expenses once at startup
-processDueRecurrings().then(result => {
-  console.log('Processed recurring expenses at startup:', result.count);
-}).catch(err => {
-  // Log error but do not crash server
-  console.error('Error processing recurring expenses at startup:', err.message || err);
-});
+  // After DB connection, process any due recurring expenses once at startup
+  processDueRecurrings().then(result => {
+    console.log('Processed recurring expenses at startup:', result.count);
+  }).catch(err => {
+    // Log error but do not crash server
+    console.error('Error processing recurring expenses at startup:', err.message || err);
+  });
+})
+.catch(err => console.error('MongoDB Connection Error:', err));
 
 // Routes
 app.use('/api/auth', authRoutes);

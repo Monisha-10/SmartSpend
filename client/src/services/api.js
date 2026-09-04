@@ -20,6 +20,28 @@ export const authService = {
   login: (data) => api.post('/auth/login', data),
 };
 
+// Handle auth errors globally: on invalid/expired token, clear local auth and redirect to login
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const message = error.response?.data?.message || '';
+
+    if (status === 401 && /token|unauthor/i.test(message)) {
+      try {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+      } catch (e) {
+        // ignore
+      }
+      // Force reload to ensure auth state resets
+      window.location.href = '/login';
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 export const incomeService = {
   getAll: () => api.get('/income'),
   create: (data) => api.post('/income', data),

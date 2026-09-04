@@ -2,6 +2,11 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  console.warn('Warning: JWT_SECRET is not set. Using a fallback secret is insecure in production.');
+}
+
 export const register = async (req, res) => {
   try {
     const { name, email, password, confirmPassword } = req.body;
@@ -35,7 +40,7 @@ export const register = async (req, res) => {
 
     const token = jwt.sign(
       { userId: user._id },
-      process.env.JWT_SECRET || 'supersecret',
+      JWT_SECRET || 'supersecret',
       { expiresIn: '7d' }
     );
 
@@ -74,7 +79,7 @@ export const login = async (req, res) => {
 
     const token = jwt.sign(
       { userId: user._id },
-      process.env.JWT_SECRET || 'supersecret',
+      JWT_SECRET || 'supersecret',
       { expiresIn: '7d' }
     );
 
