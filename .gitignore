@@ -1,4 +1,4 @@
-node_modules/
+VITE_API_URL=https://smart-spend-monisha10.vercel.app/
 dist/
 .env
 .env.local
